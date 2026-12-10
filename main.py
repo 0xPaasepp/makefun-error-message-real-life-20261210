@@ -18,8 +18,9 @@ MESSAGE = (
 def main():
     text = MESSAGE.strip()
     assert 1 <= len(text) <= 180, f"message is {len(text)} chars, must be 1-180"
+    words = text.split()
     assert text.count(".") == 1, "message must be a single sentence"
-    assert len(text.split()) <= 25, "message must be at most 25 words"
+    assert len(words) <= 25, "message must be at most 25 words"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
